@@ -16,6 +16,7 @@ from uuid import uuid4
 import webbrowser
 
 import paramiko
+from mapping import MappingWindow
 from tunnel import Bridge, Route
 
 DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "rota-ssh"
@@ -140,6 +141,7 @@ class App:
                    command=self.edit).pack(side="right")
         ttk.Button(header, text="Exemplo SSH", command=lambda: self.edit(seed=EXAMPLE)).pack(
             side="right", padx=8)
+        ttk.Button(header, text="Mapear rede", command=self.open_mapping).pack(side="right")
         filters = ttk.Frame(frame)
         filters.pack(fill="x", pady=(0, 10))
         self.query = tk.StringVar()
@@ -354,6 +356,13 @@ class App:
         if changed:
             self.refresh()
         self.root.after(100, self.poll)
+
+    def open_mapping(self):
+        mapping = getattr(self, "mapping", None)
+        if mapping is not None and mapping.window.winfo_exists():
+            mapping.window.lift()
+        else:
+            self.mapping = MappingWindow(self.root)
 
     def open_panel(self):
         ident = self.selected()

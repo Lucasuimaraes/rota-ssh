@@ -11,3 +11,11 @@ Gerenciador desktop para Linux Mint 22. Cada acesso guarda cliente, conta SSH e 
 5. Use **Terminal** para abrir uma sessão SSH no terminal do Mint. O terminal e o comando copiado usam o cadastro de chaves do OpenSSH. Para túnel e terminal juntos use **Copiar comando**, com uma porta local fixa, e execute o comando no terminal.
 
 O módulo de encaminhamento reutiliza código do BridgeDesk sob GNU GPL v3.
+
+## Mapear rede
+
+Abra **Mapear rede**, informe a sub-rede IPv4 em CIDR (por exemplo, `192.168.1.0/24`) e clique em **Mapear rede**. A descoberta roda no computador do Rota SSH e usa as rotas disponíveis, inclusive VPN. O túnel SSH existente encaminha um serviço TCP e não fornece uma rota para toda a sub-rede.
+
+O Nmap lista endereços detectados. Endereços sem resposta podem estar em uso. A disponibilidade de nome, MAC e fabricante depende da rede, das permissões e das respostas recebidas. Nome e fabricante podem indicar um possível telefone IP. Confirme o equipamento e seu número pelo IPBX e use **Editar tipo e descrição** para registrar o ramal.
+
+Busque por IP, nome, fabricante, MAC ou descrição e combine os filtros de estado e tipo. **Baixar CSV filtrado** exporta os resultados exibidos com as descrições editadas. Exporte antes de fechar a janela ou iniciar outro mapeamento para guardar as edições.
